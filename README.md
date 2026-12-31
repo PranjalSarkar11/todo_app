@@ -1,16 +1,57 @@
-# React + Vite
+# React To-Do List
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple, lightweight To-Do List web application built with **React** and **Vite**. Add tasks, mark them as completed, and delete them with instant UI updates using immutable React state management.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add Tasks** – Submit new tasks via the **Add** button or by pressing **Enter**. Empty or whitespace-only inputs are ignored.
+- **Toggle Completion** – Check or uncheck any task to mark it as done (with strikethrough styling).
+- **Delete Tasks** – Remove individual tasks from the list.
+- **Empty State Handling** – Displays a friendly prompt when there are no tasks yet.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/) (`useState` hook)
+- [Vite](https://vite.dev/)
+- JavaScript (ES6+), HTML5, CSS3
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+my-react-app/
+├── public/
+├── src/
+│   ├── components/
+│   │   └── Header.jsx
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+
+Getting Started
+Clone the repository
+
+Bash
+git clone [https://github.com/PranjalSatkar11/todo_app.git](https://github.com/PranjalSatkar11/todo_app.git)
+cd todo_app
+Install dependencies
+
+Bash
+npm install
+Run the development server
+
+Bash
+npm run dev
+Build for production
+
+Bash
+npm run build
+How It Works
+taskText state manages the controlled text input.
+
+todos state stores an array of task objects ({ id, text, done }), with unique IDs generated using crypto.randomUUID().
+
+All state updates (add, toggle, delete) use functional updaters and immutable array methods (spread operator, .map(), and .filter()).
